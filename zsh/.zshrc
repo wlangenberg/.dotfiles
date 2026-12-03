@@ -100,3 +100,12 @@ fi
 if [ -f "$HOME/.zsh_custom" ]; then
   source "$HOME/.zsh_custom"
 fi
+
+# Prompt
+if [[ -n "$SSH_CONNECTION" ]]; then
+    # SSH: keep default prompt
+    :
+else
+    # Local: show absolute path
+    PROMPT='%~ %# '
+fi
