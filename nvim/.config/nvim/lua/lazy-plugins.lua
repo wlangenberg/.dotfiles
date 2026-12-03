@@ -47,10 +47,6 @@ require("lazy").setup({
         }
     },
     {
-        "nvim-tree/nvim-tree.lua",
-        dependencies = { "nvim-tree/nvim-web-devicons", }
-    },
-    {
         'junegunn/fzf',
         run = function() vim.fn['fzf#install']() end
     },
@@ -110,14 +106,6 @@ require("lazy").setup({
         branch = "harpoon2",
         dependencies = { "nvim-lua/plenary.nvim" }
     },
-    -- {
-    --     'folke/tokyonight.nvim',
-    --     lazy = false,
-    --     priority = 1000,
-    --     config = function()
-    --         vim.cmd("colorscheme tokyonight")
-    --     end
-    -- },
     {
         'EdenEast/nightfox.nvim',
         lazy = false,
@@ -199,6 +187,32 @@ require("lazy").setup({
                     ["<C-j>"] = false,
                     ["R"] = "actions.refresh",
                     ["<M-h>"] = "actions.select_split",
+                    -- Copy Absolute Path
+                    ["<leader>ya"] = {
+                        desc = "Copy absolute path to clipboard",
+                        callback = function()
+                            local oil = require("oil")
+                            local entry = oil.get_cursor_entry()
+                            local dir = oil.get_current_dir()
+                            if not entry or not dir then return end
+                            local abs_path = vim.fs.joinpath(dir, entry.name)
+                            vim.fn.setreg("+", abs_path)
+                            vim.notify("Copied absolute path: " .. abs_path)
+                        end,
+                    },
+                    ["<leader>yr"] = {
+                        desc = "Copy relative path to clipboard",
+                        callback = function()
+                            local oil = require("oil")
+                            local entry = oil.get_cursor_entry()
+                            local dir = oil.get_current_dir()
+                            if not entry or not dir then return end
+                            local abs_path = vim.fs.joinpath(dir, entry.name)
+                            local rel_path = vim.fn.fnamemodify(abs_path, ":.")
+                            vim.fn.setreg("+", rel_path)
+                            vim.notify("Copied relative path: " .. rel_path)
+                        end,
+                    },
                 },
                 win_options = {
                     winbar = "%{v:lua.CustomOilBar()}",
@@ -273,14 +287,6 @@ require("lazy").setup({
                 'n', 'gS', require('treesj').toggle, { desc = "Toggle split/join" }
             )
         end,
-    },
-    {
-        "oysandvik94/curl.nvim",
-        cmd = { "CurlOpen" },
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-        },
-        config = true,
     },
     {
         "ThePrimeagen/refactoring.nvim",

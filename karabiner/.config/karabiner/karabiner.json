@@ -7,6 +7,7 @@
                 "rules": [
                     {
                         "description": "Home row mods - ctrl, opt, cmd, shift (fixed double tap & rollover)",
+                        "enabled": false,
                         "manipulators": [
                             {
                                 "from": {
